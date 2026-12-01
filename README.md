@@ -1,10 +1,4 @@
 <h1 align="center">GraphRAG-Augmented Vietnamese Legal Chatbot</h1>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Hallucination--Averse-Designed-critical?style=flat-square">
-  <img src="https://img.shields.io/badge/Human--in--the--Loop-Required-success?style=flat-square">
-  <img src="https://img.shields.io/badge/Evaluation-Strict%20%26%20Unforgiving-informational?style=flat-square">
-</p>
 ---
 
 ## ✨ Key Features
