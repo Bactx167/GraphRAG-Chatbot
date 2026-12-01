@@ -1,29 +1,10 @@
 <h1 align="center">GraphRAG-Augmented Vietnamese Legal Chatbot</h1>
 
 <p align="center">
-A Graph-enhanced Retrieval-Augmented Generation system for grounded, explainable<br>
-and multi-hop legal reasoning on Vietnamese law texts
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Architecture-GraphRAG-ff5555?style=for-the-badge&logo=neo4j&logoColor=white">
-  <img src="https://img.shields.io/badge/Retrieval-Hybrid%20Search-4dabf7?style=for-the-badge&logo=graphql&logoColor=white">
-  <img src="https://img.shields.io/badge/Database-Neo4j%20%7C%20Vector%20Indexing-2ecc71?style=for-the-badge&logo=neo4j&logoColor=white">
-  <img src="https://img.shields.io/badge/LLM-Gemini%202.5%20Flash%20Lite-f1c40f?style=for-the-badge&logo=google&logoColor=black">
-  <img src="https://img.shields.io/badge/Logic-Rule%20Engine-e17055?style=for-the-badge&logo=python&logoColor=white">
-  <img src="https://img.shields.io/badge/Reranking-Cohere%20v3.5-9b59b6?style=for-the-badge">
-</p>
-
-<p align="center">
   <img src="https://img.shields.io/badge/Hallucination--Averse-Designed-critical?style=flat-square">
   <img src="https://img.shields.io/badge/Human--in--the--Loop-Required-success?style=flat-square">
   <img src="https://img.shields.io/badge/Evaluation-Strict%20%26%20Unforgiving-informational?style=flat-square">
 </p>
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=14&pause=1200&color=36BCF7&center=true&vCenter=true&width=900&lines=GraphRAG+%7C+Neo4j+%7C+Hybrid+Retrieval;Designed+for+Legal+Correctness+Not+Fluency;Cautious+Silence+%3E+Confident+Hallucination;Research-Oriented+Evaluation+%7C+Human-in-the-Loop">
-</p>
-
 ---
 
 ## ✨ Key Features
