@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraphRAG Notebook</title>
+    <link rel="stylesheet" href="style.css?v=3.0">
+    <script src="//unpkg.com/d3"></script>
+    <script src="//unpkg.com/force-graph"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar" id="sidebar-panel">
+            <div class="brand-header">
+                <div class="brand-content">
+                    <h1 class="brand-text">GraphRAG</h1>
+                    <span id="status-indicator" class="status-badge">● Ready</span>
+                </div>
+                
+                <button class="toggle-btn" onclick="toggleSidebar()" title="Thu gọn/Mở rộng">
+                    <svg id="toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+            </div>
+
+            <div class="sidebar-inner-content">
+                <button class="graph-view-btn" onclick="openGraphModal()">
+                    🕸️ Xem Cấu trúc Đồ thị
+                </button>
+
+                <div class="sources-panel">
+                    <div class="panel-label">
+                        NGUỒN (SOURCES)
+                    </div>
+                    
+                    <button class="add-source-btn" onclick="openModal()">
+                        <span class="plus-icon">+</span> Thêm nguồn
+                    </button>
+
+                    <div class="file-list-wrapper">
+                        <ul id="file-list">
+                            <li class="loading-text">Đang tải danh sách...</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <button class="reset-btn" onclick="clearSession()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                        <span>Làm mới cuộc trò chuyện</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="chat-card">
+                <header class="chat-header">
+                    <h2>Cuộc trò chuyện</h2>
+                </header>
+
+                <div id="chat-box" class="chat-messages">
+                    <div class="message bot-message">
+                        Xin chào! Tôi là GraphRAG. Hãy thêm tài liệu vào danh sách <strong>Nguồn</strong> bên trái để bắt đầu.
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <div class="suggestion-area" id="suggestion-area">
+                        <button class="suggestion-chip" onclick="usePrompt('Tóm tắt nội dung chính của tài liệu này')">📝 Tóm tắt tài liệu</button>
+                        <button class="suggestion-chip" onclick="usePrompt('Các ý chính quan trọng là gì?')">🔑 Các ý chính</button>
+                        <button class="suggestion-chip" onclick="usePrompt('Liệt kê các số liệu thống kê trong bài')">📊 Số liệu thống kê</button>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <textarea id="user-input" rows="1" placeholder="Gửi tin nhắn cho GraphRAG..."></textarea>
+                        <button id="send-btn" class="send-btn" onclick="sendMessage()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </div>
+                    <div class="disclaimer">
+                        GraphRAG có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="dataModal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">Thêm kiến thức mới</h3>
+            <div class="tab-row">
+                <button class="tab-btn active" onclick="switchTab('file')">Upload File</button>
+                <button class="tab-btn" onclick="switchTab('url')">Web URL</button>
+            </div>
+            
+            <div id="file-section">
+                <div class="upload-zone">
+                    <input type="file" id="file-input">
+                </div>
+            </div>
+            
+            <div id="url-section" style="display:none;">
+                <input type="text" class="url-input" id="url-input" placeholder="https://example.com/article">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Hủy</button>
+                <button class="btn-submit" id="process-btn" onclick="startProcessing()">Xử lý ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="graphModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header-bar" id="graphModalHeader">
+                <h3 class="modal-title">🕸️ Cấu trúc dữ liệu (Neo4j Visualization)</h3>
+                <button onclick="closeGraphModal()" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="graph-toolbar">
+                <input type="text" id="cypher-input" 
+                       placeholder="Nhập Cypher Query (VD: MATCH (n)-[r]->(m) RETURN n,r,m LIMIT 100)" 
+                       value="">
+                <button onclick="renderGraph(0, true)" class="run-query-btn">▶ Chạy</button>
+            </div>
+            
+            <div id="3d-graph"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

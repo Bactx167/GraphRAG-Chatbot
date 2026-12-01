@@ -1,0 +1,27 @@
+services:
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: graph-rag-backend
+    env_file: .env
+    environment:
+      - PYTHONUNBUFFERED=1 
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data/documents:/app/documents
+      - ./data/logs:/app/logs
+      - ./data/models:/app/models
+    restart: on-failure
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: graph-rag-frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
