@@ -1,5 +1,4 @@
 <h1 align="center">GraphRAG-Augmented Vietnamese Legal Chatbot</h1>
----
 
 ## ✨ Key Features
 
