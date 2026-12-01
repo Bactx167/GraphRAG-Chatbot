@@ -26,3 +26,4 @@ class VietnameseHuggingFaceEmbeddings(HuggingFaceEmbeddings):
         # Tokenize the query text
         processed_text = ViTokenizer.tokenize(text)
         return super().embed_query(processed_text)
+
